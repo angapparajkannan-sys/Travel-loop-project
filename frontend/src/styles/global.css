@@ -1,4 +1,4 @@
-/* ---------- Base / Reset ---------- */
+/* ================= BASE / RESET ================= */
 * {
   margin: 0;
   padding: 0;
@@ -15,7 +15,7 @@ body {
   background: #f0f4f8;
   color: #1a2a3a;
   line-height: 1.6;
-  overflow-x: clip; /* stops sideways scroll on mobile without breaking sticky navbar */
+  overflow-x: clip;
 }
 
 img, video, svg, canvas {
@@ -23,7 +23,7 @@ img, video, svg, canvas {
   height: auto;
 }
 
-/* ---------- Container ---------- */
+/* ================= CONTAINER ================= */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -31,7 +31,7 @@ img, video, svg, canvas {
   padding: 0 clamp(16px, 4vw, 24px);
 }
 
-/* ---------- Buttons ---------- */
+/* ================= BUTTONS ================= */
 .btn-primary {
   background: linear-gradient(135deg, #2563eb, #7c3aed);
   color: white;
@@ -42,17 +42,19 @@ img, video, svg, canvas {
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   max-width: 100%;
 }
+
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
+
 .btn-secondary {
   background: #e2e8f0;
   color: #1e293b;
@@ -64,9 +66,11 @@ img, video, svg, canvas {
   transition: background 0.2s;
   max-width: 100%;
 }
+
 .btn-secondary:hover {
   background: #cbd5e1;
 }
+
 .btn-outline {
   background: transparent;
   border: 1px solid #2563eb;
@@ -78,138 +82,242 @@ img, video, svg, canvas {
   transition: all 0.2s;
   max-width: 100%;
 }
+
 .btn-outline:hover {
   background: #2563eb;
   color: white;
 }
 
-/* ---------- Inputs ---------- */
-.input-field, textarea, select {
+/* ================= INPUTS ================= */
+.input-field,
+textarea,
+select {
   width: 100%;
   max-width: 100%;
   padding: 10px 14px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  font-size: 1rem; /* 16px — prevents iOS auto-zoom on focus */
+  font-size: 1rem; /* 16px prevents iOS auto-zoom */
   font-family: inherit;
   transition: all 0.2s;
   outline: none;
   background: white;
 }
-.input-field:focus, textarea:focus, select:focus {
+
+.input-field:focus,
+textarea:focus,
+select:focus {
   border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
+
 label {
   font-weight: 500;
   margin-bottom: 6px;
   display: block;
 }
 
-/* ---------- Cards ---------- */
+/* ================= CARDS ================= */
 .card {
   background: white;
   border-radius: 16px;
-  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   padding: 20px;
   transition: transform 0.2s, box-shadow 0.2s;
-  min-width: 0; /* allows cards to shrink inside grid/flex */
-}
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+  min-width: 0;
 }
 
-/* ---------- Navbar ---------- */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= NAVBAR DESKTOP ================= */
 .navbar {
   background: white;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
+  width: 100%;
 }
+
 .navbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   min-height: 70px;
-  flex-wrap: wrap;
   padding: 10px 0;
 }
+
 .logo {
-  font-size: clamp(1.4rem, 4vw, 1.75rem);
+  font-size: 1.6rem;
   font-weight: 800;
   background: linear-gradient(135deg, #2563eb, #7c3aed);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
 .nav-links {
   display: flex;
-  gap: clamp(12px, 2.5vw, 28px);
+  gap: 28px;
   align-items: center;
-  flex-wrap: wrap;
 }
+
 .nav-links a {
   color: #334155;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   white-space: nowrap;
 }
+
 .nav-links a:hover {
   color: #2563eb;
 }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
 .user-email {
   font-size: 0.875rem;
   background: #eef2ff;
   padding: 6px 12px;
   border-radius: 20px;
   color: #2563eb;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .logout-btn {
   background: none;
   border: none;
   color: #dc2626;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   font-weight: 500;
-  transition: color 0.2s;
+  font-size: 0.9rem;
   white-space: nowrap;
 }
+
 .logout-btn:hover {
   color: #b91c1c;
 }
 
-/* ---------- Grid & layout ---------- */
+/* ================= MOBILE NAVBAR (<= 768px) ================= */
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 10px;
+    column-gap: 8px;
+    padding: 10px 0 0 0;
+    min-height: auto;
+  }
+
+  /* Row 1 Left: Logo */
+  .logo {
+    order: 1;
+    font-size: 1.25rem;
+    margin-right: auto;
+  }
+
+  /* Row 1 Right: Email + Logout flush right */
+  .nav-user {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .user-email {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    max-width: 135px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logout-btn {
+    font-size: 0.8rem;
+    gap: 4px;
+    padding: 4px 0;
+  }
+
+  /* Row 2: Dashboard / My Trips / Profile evenly across full width */
+  .nav-links {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0 10px 0;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .nav-links a {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 4px 2px;
+  }
+}
+
+/* Extra small phones (<= 375px) */
+@media (max-width: 375px) {
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .user-email {
+    max-width: 100px;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+
+  .logout-btn {
+    font-size: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+  }
+}
+
+/* ================= GRID & LAYOUT ================= */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: clamp(16px, 2.5vw, 24px);
 }
+
 @media (min-width: 768px) {
   .grid-2 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: clamp(16px, 2.5vw, 24px);
 }
 
-/* ---------- Loading spinner ---------- */
+/* ================= LOADING SPINNER ================= */
 .spinner {
   width: 40px;
   height: 40px;
@@ -219,11 +327,14 @@ label {
   animation: spin 0.8s linear infinite;
   margin: 40px auto;
 }
+
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* ---------- Utility classes ---------- */
+/* ================= UTILITY CLASSES ================= */
 .text-center { text-align: center; }
 .mb-2 { margin-bottom: 8px; }
 .mb-4 { margin-bottom: 16px; }
@@ -232,14 +343,14 @@ label {
 .mt-6 { margin-top: 24px; }
 .p-6 { padding: 24px; }
 .flex { display: flex; }
-.flex > * { min-width: 0; } /* prevents flex children from overflowing */
+.flex > * { min-width: 0; }
 .items-center { align-items: center; }
 .justify-between { justify-content: space-between; }
 .gap-2 { gap: 8px; }
 .gap-4 { gap: 16px; }
 .w-full { width: 100%; }
 
-/* ---------- Trip card image ---------- */
+/* ================= TRIP CARD IMAGE ================= */
 .trip-cover {
   width: 100%;
   height: clamp(130px, 30vw, 160px);
@@ -248,7 +359,7 @@ label {
   margin-bottom: 12px;
 }
 
-/* ---------- Modal overlay ---------- */
+/* ================= MODAL OVERLAY ================= */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -262,6 +373,7 @@ label {
   padding: 16px;
   z-index: 1000;
 }
+
 .modal-content {
   background: white;
   border-radius: 16px;
@@ -274,44 +386,40 @@ label {
   -webkit-overflow-scrolling: touch;
 }
 
-/* ---------- Mobile tweaks ---------- */
+/* ================= GLOBAL MOBILE TWEAKS ================= */
 @media (max-width: 640px) {
-  .navbar-inner {
-    min-height: 58px;
-    padding: 10px 0;
-  }
-  .nav-links {
-    gap: 10px 14px;
-    font-size: 0.95rem;
-  }
   .btn-primary {
     padding: 11px 20px;
     font-size: 0.95rem;
   }
-  .btn-secondary, .btn-outline {
+
+  .btn-secondary,
+  .btn-outline {
     padding: 8px 14px;
     font-size: 0.95rem;
   }
+
   .card {
     padding: 16px;
     border-radius: 14px;
   }
+
   .p-6 { padding: 16px; }
   .mb-6 { margin-bottom: 18px; }
   .mt-6 { margin-top: 18px; }
-  .user-email {
-    font-size: 0.8rem;
-    padding: 5px 10px;
+
+  .flex {
+    flex-wrap: wrap;
   }
-  .flex { flex-wrap: wrap; }
 }
 
-/* Stop hover "jump" on touch screens */
+/* Disable hover jump on touch devices */
 @media (hover: none) {
   .card:hover {
     transform: none;
-    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   }
+
   .btn-primary:hover {
     transform: none;
   }
