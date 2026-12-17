@@ -1,25 +1,21 @@
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-*.sqlite3
-env/
+# Backend / Python
+backend/venv/
 venv/
-.env.local
-*.log
+__pycache__/
+*.py[cod]
+backend/.env
+.env
+*.sqlite3
 
-# Node
+# Frontend / Node
+frontend/node_modules/
 node_modules/
-dist/
-dist-ssr/
-*.local
+frontend/build/
+frontend/dist/
+npm-debug.log*
 
-# IDE
+# Misc / IDE
 .vscode/
 .idea/
-*.swp
-
-# Docker
-mysql_data/
+.DS_Store
+*.log
